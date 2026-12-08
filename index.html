@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0705">
+<title>Karin del Perú · Cantante</title>
+<meta name="description" content="Karin del Perú — música peruana y latina en vivo: criollo, vals, afroperuano, baladas y salsa.">
+<link rel="preload" as="font" type="font/woff2" href="fonts/cinzel-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/great-vibes-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="img/karin-bn.webp">
+<link rel="preload" as="image" href="img/escenario-bn.webp">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<section class="hero" id="inicio" aria-label="Portada">
+  <div class="hero-pin">
+
+    <!-- Capa 1: escenario + luces + globos de atrás -->
+    <div class="stage stage-back" aria-hidden="true">
+     <div class="frame">
+      <div class="bg">
+        <img class="bg-bn" src="img/escenario-bn.webp" alt="">
+        <img class="bg-col" src="img/escenario.webp" alt="" loading="eager">
+        <div class="lights"><img src="img/luces.webp" alt=""></div>
+      </div>
+      <div class="bubs bubs-back"></div>
+     </div>
+    </div>
+    <div class="shade-back" aria-hidden="true"></div>
+
+    <!-- Capa 2: KARIN con volumen -->
+    <div class="namebox">
+      <h1 class="name" aria-label="Karin del Perú">
+        <span class="name-3d" aria-hidden="true">
+          <span class="ex" style="--i:6">KARIN</span>
+          <span class="ex" style="--i:5">KARIN</span>
+          <span class="ex" style="--i:4">KARIN</span>
+          <span class="ex" style="--i:3">KARIN</span>
+          <span class="ex" style="--i:2">KARIN</span>
+          <span class="ex" style="--i:1">KARIN</span>
+          <span class="face">KARIN</span>
+        </span>
+      </h1>
+    </div>
+
+    <!-- Capa 3: Karin recortada + globos de adelante -->
+    <div class="stage stage-front" aria-hidden="true">
+     <div class="frame">
+      <div class="karin">
+        <img class="k-bn" src="img/karin-bn.webp" alt="">
+        <img class="k-col" src="img/karin.webp" alt="">
+      </div>
+      <div class="bubs bubs-front"></div>
+     </div>
+    </div>
+    <div class="shade-front" aria-hidden="true"></div>
+
+    <!-- Capa 4: firma "del Perú" (adelante) -->
+    <div class="namebox namebox-sign" aria-hidden="true">
+      <span class="name-ghost">KARIN</span>
+      <span class="sign">del Perú</span>
+    </div>
+
+    <!-- Menú -->
+    <header class="top late">
+      <a class="logo" href="#inicio">KARIN</a>
+      <nav class="nav" aria-label="Menú principal">
+        <a href="#musica" data-i18n="nav_musica">Música</a>
+        <a href="#envivo" data-i18n="nav_envivo">En vivo</a>
+        <a href="#bio" data-i18n="nav_bio">Biografía</a>
+        <a href="#contrataciones" data-i18n="nav_eventos">Eventos</a>
+      </nav>
+      <div class="top-right">
+        <button class="lang" type="button" aria-label="Cambiar idioma / Change language"><span data-l="es">ES</span> · <span data-l="en">EN</span></button>
+        <a class="btn btn-red btn-sm only-desk" href="#contrataciones" data-i18n="cta_short">Contrátala</a>
+        <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- CTA de abajo -->
+    <div class="bottom late">
+      <div class="player late4">
+        <button class="play" type="button" aria-label="Reproducir">
+          <svg class="i-play" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="i-pause" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+        </button>
+        <div class="p-txt">
+          <span class="p-k" data-i18n="listen">Escúchala</span>
+          <span class="p-t" data-i18n="song">[Nombre de la canción]</span>
+        </div>
+        <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+      <p class="tagline" data-i18n="tagline">Música peruana · Baladas · Salsa</p>
+      <div class="ctas">
+        <a class="btn btn-red" href="#contrataciones"><span class="only-mob" data-i18n="cta_short">Contrátala</span><span class="only-desk" data-i18n="cta_long">Contrátala para tu evento</span></a>
+        <a class="btn btn-ghost" href="#musica"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span data-i18n="listen">Escúchala</span></a>
+      </div>
+    </div>
+
+    <!-- Pista para la primera interacción -->
+    <p class="hint" aria-live="polite">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-5-2.7L4 14.6a1.5 1.5 0 0 1 2.4-1.8L9 15"/></svg>
+      <span class="hint-touch" data-i18n="hint_touch">Toca para encender las luces</span>
+      <span class="hint-mouse" data-i18n="hint_mouse">Haz clic para encender las luces</span>
+    </p>
+  </div>
+</section>
+
+<!-- Menú del celular -->
+<div class="menu" id="menu-movil" hidden>
+  <button class="menu-close" type="button" aria-label="Cerrar menú"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <nav aria-label="Menú">
+    <a href="#musica" data-i18n="nav_musica">Música</a>
+    <a href="#envivo" data-i18n="nav_envivo">En vivo</a>
+    <a href="#bio" data-i18n="nav_bio">Biografía</a>
+    <a href="#contrataciones" data-i18n="nav_eventos">Eventos</a>
+  </nav>
+  <a class="btn btn-red" href="#contrataciones" data-i18n="cta_long">Contrátala para tu evento</a>
+</div>
+
+<!-- Avance: lo que sigue -->
+<main class="next">
+  <p class="eyebrow" data-i18n="soon_k">Web en construcción</p>
+  <h2 data-i18n="soon_t">Lo que viene</h2>
+  <div class="cards">
+    <article id="bio"><span class="num">01</span><h3 data-i18n="nav_bio">Biografía</h3><p data-i18n="soon">Muy pronto</p></article>
+    <article id="musica"><span class="num">02</span><h3 data-i18n="nav_musica">Música</h3><p data-i18n="soon">Muy pronto</p></article>
+    <article id="envivo"><span class="num">03</span><h3 data-i18n="nav_envivo">En vivo</h3><p data-i18n="soon">Muy pronto</p></article>
+    <article id="contrataciones"><span class="num">04</span><h3 data-i18n="nav_eventos">Eventos</h3><p data-i18n="soon_ev">Bares, restaurantes, ferias peruanas y eventos privados</p></article>
+  </div>
+</main>
+<footer class="foot">© 2026 Karin del Perú</footer>
+
+<script src="js/portada.js" defer></script>
+</body>
+</html>
