@@ -202,6 +202,10 @@
   menu.addEventListener('click', function (e) { if (e.target.closest('a, .menu-close')) setMenu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });
 
+  // Opciones de firma en prueba: ?firma=a|b|c|d
+  var f = (new URLSearchParams(location.search).get('firma') || '').toLowerCase();
+  if (/^[abcd]$/.test(f)) hero.classList.add('f-' + f);
+
   applyLang();
   onScroll();
 })();

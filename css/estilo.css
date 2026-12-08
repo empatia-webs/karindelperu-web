@@ -212,3 +212,24 @@ button{font:inherit;color:inherit}
   .bub{opacity:.5}
   html{scroll-behavior:auto}
 }
+
+/* ---------- Opciones de "del Perú" (?firma=a|b|c|d) — en prueba ---------- */
+.hero-pin{--n:min(21vw,13.5svh)}
+@media (min-width:900px), (orientation:landscape) and (min-width:560px){.hero-pin{--n:min(13vw,24vh)}}
+@media (min-width:900px) and (max-width:1199px){.hero-pin{--n:min(10.5vw,22vh)}}
+@media (orientation:landscape) and (max-height:500px){.hero-pin{--n:min(13vw,26vh)}}
+@media (max-width:899px) and (orientation:portrait),(max-width:559px){.hero-pin{--kb:.55;--kd:.19}}
+/* A: firma a la derecha, colgando bajo la N */
+.f-a .namebox-sign{align-items:flex-end}
+.f-a .sign{font-size:calc(var(--n) * .5);margin:-.22em -.15em 0 0}
+/* B: centrada, con filetes dorados */
+.f-b .namebox-sign{align-items:center}
+.f-b .sign{font-size:calc(var(--n) * var(--kb,.42));margin:.08em 0 0;display:inline-flex;align-items:center;gap:.35em;padding:0 .1em .12em}
+.f-b .sign::before,.f-b .sign::after{content:"";width:1.4em;height:1.5px;background:linear-gradient(90deg,rgba(233,199,150,0),#e9c796)}
+.f-b .sign::after{background:linear-gradient(270deg,rgba(233,199,150,0),#e9c796)}
+/* C: firma grande cruzando KARIN, inclinada */
+.f-c .namebox-sign{align-items:center}
+.f-c .sign{font-size:calc(var(--n) * .52);margin:-.3em 0 0 .8em;transform:rotate(-6deg)}
+/* D: DEL PERÚ en versalitas espaciadas, al ancho de KARIN */
+.f-d .namebox-sign{align-items:center}
+.f-d .sign{font-family:Cinzel,serif;font-weight:700;font-size:calc(var(--n) * var(--kd,.2));letter-spacing:.9em;white-space:nowrap;text-align:center;-webkit-text-stroke:0;color:#FF3553;margin:.4em 0 0;padding:0 0 0 .9em;line-height:1.2}
