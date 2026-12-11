@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0b0807">
+<meta name="theme-color" content="#0d0705">
 <title>Karin del Perú · Cantante peruana</title>
 <meta name="description" content="Karin del Perú, cantante peruana en Estados Unidos: música criolla y vals, afroperuana, baladas y salsa en vivo.">
 <meta property="og:type" content="website">
@@ -17,63 +17,132 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/woff2" href="fonts/cinzel-latin-700-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/great-vibes-latin-400-normal.woff2" crossorigin>
-<link rel="preload" as="image" href="img/hero-karin-m.webp" imagesrcset="img/hero-karin-m.webp 760w, img/hero-karin.webp 1200w" imagesizes="(min-width: 900px) 50vw, 100vw">
-<link rel="stylesheet" href="css/sitio.css?v=1">
+<link rel="preload" as="image" href="img/karin-bn.webp">
+<link rel="preload" as="image" href="img/escenario-bn.webp">
+<link rel="stylesheet" href="css/estilo.css?v=4">
+<link rel="stylesheet" href="css/sitio.css?v=2">
 </head>
 <body>
 
-<header class="top">
-  <a class="logo" href="#inicio" aria-label="Karin del Perú, inicio">KARIN</a>
-  <nav class="nav" aria-label="Menú principal">
-    <a href="#bio" data-i18n="nav_bio">Biografía</a>
-    <a href="#fotos" data-i18n="nav_fotos">Fotos</a>
-    <a href="#show" data-i18n="nav_show" class="only-show">Próximo show</a>
-    <a href="#dedicatorias" data-i18n="nav_ded">Dedicatorias</a>
-  </nav>
-  <div class="top-right">
-    <button class="lang" type="button" aria-label="Cambiar idioma / Change language"><span data-l="es" class="on">ES</span> · <span data-l="en">EN</span></button>
-    <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil"><span></span><span></span></button>
-  </div>
-</header>
+<section class="hero" id="inicio" aria-label="Portada">
+  <div class="hero-pin">
 
-<div class="menu" id="menu-movil" hidden>
-  <nav aria-label="Menú">
-    <a href="#inicio" data-i18n="nav_inicio">Inicio</a>
-    <a href="#bio" data-i18n="nav_bio">Biografía</a>
-    <a href="#fotos" data-i18n="nav_fotos">Fotos</a>
-    <a href="#show" data-i18n="nav_show" class="only-show">Próximo show</a>
-    <a href="#dedicatorias" data-i18n="nav_ded">Dedicatorias</a>
-  </nav>
-</div>
-
-<main>
-  <!-- PORTADA -->
-  <section class="hero" id="inicio" aria-label="Portada">
-    <div class="hero-foto">
-      <img src="img/hero-karin-m.webp" srcset="img/hero-karin-m.webp 760w, img/hero-karin.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="1789" alt="Karin del Perú sonriendo, sentada en el piso con blazer negro, en blanco y negro" fetchpriority="high">
+    <!-- Capa 1: escenario + luces + globos de atrás -->
+    <div class="stage stage-back" aria-hidden="true">
+     <div class="frame">
+      <div class="bg">
+        <img class="bg-bn" src="img/escenario-bn.webp" alt="">
+        <img class="bg-col" src="img/escenario.webp" alt="" loading="eager">
+        <div class="lights"><img src="img/luces.webp" alt=""></div>
+      </div>
+      <div class="bubs bubs-back"></div>
+     </div>
     </div>
-    <div class="hero-txt">
-      <p class="eyebrow in" data-i18n="hero_k">Cantante peruana</p>
-      <h1 class="name in"><span class="gold">KARIN</span><span class="sign">del Perú</span></h1>
-      <p class="tagline in" data-i18n="hero_tag">Criollo y vals · Afroperuana · Baladas · Salsa</p>
-      <div class="ctas in">
-        <a class="btn btn-red" href="#dedicatorias" data-i18n="cta_ded">Déjale una dedicatoria</a>
-        <a class="btn btn-ghost only-show" href="#show" data-i18n="cta_show">Su próximo show</a>
-        <a class="btn btn-ghost no-show" href="#bio" data-i18n="cta_bio">Conócela</a>
+    <div class="shade-back" aria-hidden="true"></div>
+
+    <!-- Capa 2: KARIN con volumen -->
+    <div class="namebox">
+      <h1 class="name" aria-label="Karin del Perú">
+        <span class="name-3d" aria-hidden="true">
+          <span class="ex" style="--i:6">KARIN</span>
+          <span class="ex" style="--i:5">KARIN</span>
+          <span class="ex" style="--i:4">KARIN</span>
+          <span class="ex" style="--i:3">KARIN</span>
+          <span class="ex" style="--i:2">KARIN</span>
+          <span class="ex" style="--i:1">KARIN</span>
+          <span class="face">KARIN</span>
+        </span>
+      </h1>
+    </div>
+
+    <!-- Capa 3: Karin recortada + globos de adelante -->
+    <div class="stage stage-front" aria-hidden="true">
+     <div class="frame">
+      <div class="karin">
+        <img class="k-bn" src="img/karin-bn.webp" alt="">
+        <img class="k-col" src="img/karin.webp" alt="">
+      </div>
+      <div class="bubs bubs-front"></div>
+     </div>
+    </div>
+    <div class="shade-front" aria-hidden="true"></div>
+
+    <!-- Capa 4: firma "del Perú" (adelante) -->
+    <div class="namebox namebox-sign" aria-hidden="true">
+      <span class="name-ghost">KARIN</span>
+      <span class="sign">del Perú</span>
+    </div>
+
+    <!-- Menú -->
+    <header class="top late">
+      <a class="logo" href="#inicio">KARIN</a>
+      <nav class="nav" aria-label="Menú principal">
+        <a href="#bio" data-i18n="nav_bio">Biografía</a>
+        <a href="#fotos" data-i18n="nav_fotos">Fotos</a>
+        <a href="#show" data-i18n="nav_show" class="only-show">Próximo show</a>
+        <a href="#dedicatorias" data-i18n="nav_ded">Dedicatorias</a>
+      </nav>
+      <div class="top-right">
+        <button class="lang" type="button" aria-label="Cambiar idioma / Change language"><span data-l="es">ES</span> · <span data-l="en">EN</span></button>
+        <a class="btn btn-red btn-sm only-desk" href="#dedicatorias" data-i18n="cta_short">Contrátala</a>
+        <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- CTA de abajo -->
+    <div class="bottom late">
+      <div class="player late4">
+        <button class="play" type="button" aria-label="Reproducir">
+          <svg class="i-play" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="i-pause" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+        </button>
+        <div class="p-txt">
+          <span class="p-k" data-i18n="listen">Escúchala</span>
+          <span class="p-t" data-i18n="song">Muy pronto, su música aquí</span>
+        </div>
+        <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+      <p class="tagline" data-i18n="tagline">Música peruana · Baladas · Salsa</p>
+      <div class="ctas">
+        <a class="btn btn-red" href="#dedicatorias"><span class="only-mob" data-i18n="cta_short">Contrátala</span><span class="only-desk" data-i18n="cta_long">Contrátala para tu evento</span></a>
+        <a class="btn btn-ghost" href="#dedicatorias"><span data-i18n="cta_ded_short">Dedicatoria</span></a>
       </div>
     </div>
-  </section>
 
+    <!-- Pista para la primera interacción -->
+    <p class="hint" aria-live="polite">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-5-2.7L4 14.6a1.5 1.5 0 0 1 2.4-1.8L9 15"/></svg>
+      <span class="hint-touch" data-i18n="hint_touch">Toca para encender las luces</span>
+      <span class="hint-mouse" data-i18n="hint_mouse">Haz clic para encender las luces</span>
+    </p>
+  </div>
+</section>
+
+<!-- Menú del celular -->
+<div class="menu" id="menu-movil" hidden>
+  <button class="menu-close" type="button" aria-label="Cerrar menú"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <nav aria-label="Menú">
+    <a href="#bio" data-i18n="nav_bio">Biografía</a>
+    <a href="#fotos" data-i18n="nav_fotos">Fotos</a>
+    <a href="#show" data-i18n="nav_show" class="only-show">Próximo show</a>
+    <a href="#dedicatorias" data-i18n="nav_ded">Dedicatorias</a>
+  </nav>
+  <a class="btn btn-red" href="#dedicatorias" data-i18n="cta_long">Contrátala para tu evento</a>
+</div>
+
+<main class="kp">
   <!-- PRÓXIMO SHOW -->
-  <section class="show only-show" id="show" aria-labelledby="show-t">
+  <section class="k-show only-show" id="show" aria-labelledby="show-t">
     <div class="show-card reveal">
-      <p class="eyebrow" data-i18n="show_k">Próxima presentación</p>
-      <h2 id="show-t" class="show-t"><span data-i18n="show_dia">Sábado</span> <span class="gold">12 DIC</span></h2>
+      <p class="ey" data-i18n="show_k">Próxima presentación</p>
+      <h2 id="show-t" class="show-t"><span data-i18n="show_dia">Sábado</span> <span class="oro">12 DIC</span></h2>
       <p class="show-hora">12:00 – 4:00 PM</p>
       <p class="show-lugar">Chabuca Peruvian Cuisine</p>
       <p class="show-dir">5928 Butler National Dr, Orlando, FL 32822</p>
       <p class="show-txt" data-i18n="show_txt">Canciones navideñas y música peruana en vivo, durante el Winter Buffet ($40 por persona).</p>
-      <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Chabuca+Peruvian+Cuisine+5928+Butler+National+Dr+Orlando+FL+32822" target="_blank" rel="noopener" data-i18n="show_mapa">Cómo llegar</a>
+      <a class="kbtn kbtn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Chabuca+Peruvian+Cuisine+5928+Butler+National+Dr+Orlando+FL+32822" target="_blank" rel="noopener" data-i18n="show_mapa">Cómo llegar</a>
     </div>
   </section>
 
@@ -84,15 +153,15 @@
         <img src="img/fotos/retrato.webp" width="900" height="1117" loading="lazy" alt="Retrato de Karin del Perú con la mano en el pecho">
       </figure>
       <div class="bio-txt reveal">
-        <p class="eyebrow dark" data-i18n="bio_k">Biografía</p>
+        <p class="ey dark" data-i18n="bio_k">Biografía</p>
         <h2 id="bio-t" class="h2"><span data-i18n="bio_t1">Su voz,</span> <span class="sign-in" data-i18n="bio_t2">su historia</span></h2>
         <p data-i18n="bio_p1">Karin del Perú es una cantante peruana que lleva la música de su tierra a Estados Unidos. Su repertorio recorre la música criolla y el vals, los ritmos afroperuanos, las baladas y la salsa.</p>
         <p data-i18n="bio_p2">En el escenario es pura energía: carismática, cercana y con un carácter fuerte que contagia. Hace show y conecta con su público, ya sea en un restaurante, una feria peruana o una celebración privada.</p>
         <p data-i18n="bio_p3">Ha grabado cerca de 20 canciones en dos discos. Detrás de la artista hay una mujer luchadora, madre y emprendedora, de gran corazón.</p>
         <ul class="pilares" aria-label="Lo que la define">
-          <li><span class="gold-d">01</span><b data-i18n="p_energia">Energía</b></li>
-          <li><span class="gold-d">02</span><b data-i18n="p_carisma">Carisma</b></li>
-          <li><span class="gold-d">03</span><b data-i18n="p_corazon">Corazón</b></li>
+          <li><span class="oro-d">01</span><b data-i18n="p_energia">Energía</b></li>
+          <li><span class="oro-d">02</span><b data-i18n="p_carisma">Carisma</b></li>
+          <li><span class="oro-d">03</span><b data-i18n="p_corazon">Corazón</b></li>
         </ul>
         <ul class="chips" aria-label="Repertorio">
           <li data-i18n="r_criollo">Criollo y vals</li>
@@ -107,8 +176,8 @@
   <!-- FOTOS -->
   <section class="fotos" id="fotos" aria-labelledby="fotos-t">
     <div class="wrap">
-      <p class="eyebrow" data-i18n="fotos_k">Galería</p>
-      <h2 id="fotos-t" class="h2 light"><span data-i18n="fotos_t">Fotos</span></h2>
+      <p class="ey" data-i18n="fotos_k">Galería</p>
+      <h2 id="fotos-t" class="h2 light" data-i18n="fotos_t">Fotos</h2>
       <div class="galeria">
         <figure class="g1 reveal"><img src="img/fotos/escenario.webp" width="900" height="1207" loading="lazy" alt="Karin cantando en un escenario con la bandera del Perú detrás"></figure>
         <figure class="reveal"><img src="img/fotos/estudio.webp" width="900" height="1117" loading="lazy" alt="Karin cantando con audífonos frente a un micrófono de estudio"></figure>
@@ -122,7 +191,7 @@
   <section class="ded" id="dedicatorias" aria-labelledby="ded-t">
     <div class="wrap ded-grid">
       <div class="ded-intro reveal">
-        <p class="eyebrow dark" data-i18n="ded_k">Dedicatorias</p>
+        <p class="ey dark" data-i18n="ded_k">Dedicatorias</p>
         <h2 id="ded-t" class="h2"><span data-i18n="ded_t1">Déjale un mensaje</span> <span class="sign-in" data-i18n="ded_t2">a Karin</span></h2>
         <p data-i18n="ded_p">¿Te gustó el show? ¿Quieres dedicarle unas palabras o contratarla para tu evento? Escríbele aquí: Karin lee cada mensaje.</p>
       </div>
@@ -160,18 +229,19 @@
         <div class="hp" aria-hidden="true"><label for="f-web">Web</label><input id="f-web" name="web" type="text" tabindex="-1" autocomplete="off"></div>
         <label class="check"><input type="checkbox" name="acepta" id="f-acepta"> <span data-i18n="f_acepta">Quiero que Karin me avise de sus próximas presentaciones.</span></label>
         <p class="priv" data-i18n="f_priv">Tus datos solo los verá Karin y su equipo. No se comparten con nadie.</p>
-        <button class="btn btn-red btn-full" type="submit" data-i18n="f_enviar">Enviar mensaje</button>
+        <button class="kbtn kbtn-red kbtn-full" type="submit" data-i18n="f_enviar">Enviar mensaje</button>
         <p class="estado" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
 </main>
 
-<footer class="foot">
-  <p class="foot-name"><span class="gold">KARIN</span> <span class="sign-sm">del Perú</span></p>
+<footer class="pie">
+  <p class="pie-name"><span class="oro">KARIN</span> <span class="sign-sm">del Perú</span></p>
   <p>© 2026 Karin del Perú</p>
 </footer>
 
-<script src="js/sitio.js?v=1" defer></script>
+<script src="js/portada.js?v=4" defer></script>
+<script src="js/sitio.js?v=2" defer></script>
 </body>
 </html>
