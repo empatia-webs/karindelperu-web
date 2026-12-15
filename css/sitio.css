@@ -85,7 +85,7 @@ html{scroll-padding-top:12px}
 .pie p{margin:0}
 .pie-name{margin-bottom:6px!important}
 .pie-name .oro{font-family:Cinzel,serif;font-weight:700;font-size:26px;letter-spacing:.06em}
-.sign-sm{font-family:"Great Vibes",cursive;color:var(--k-firma);font-size:28px}
+.sign-sm{display:block;margin-top:4px;font-family:Cinzel,serif;font-weight:700;letter-spacing:.1em;color:#F5283F;font-size:16px}
 
 /* Show: se oculta cuando ya pasó */
 .sin-show .only-show{display:none!important}

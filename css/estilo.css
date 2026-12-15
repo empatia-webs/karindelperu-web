@@ -7,7 +7,7 @@
 @font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(../fonts/manrope-latin-700-normal.woff2) format("woff2")}
 :root{
   --negro:#0d0705; --negro2:#070302; --crema:#F3E6D3; --crema2:#F7EBDA; --ambar:#E9C796;
-  --rojo:#C8102E; --rojo2:#E23A4F; --gris:#CDBBA4;
+  --rojo:#C8102E; --rojo2:#E23A4F; --firma:#F5283F; --gris:#CDBBA4;
   --mx:0; --my:0; --p:0;
   --vh:100svh;
   --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
@@ -22,7 +22,7 @@ button{font:inherit;color:inherit}
 
 /* ---------- Portada ---------- */
 .hero{position:relative;height:calc(var(--vh) * 1.6);background:var(--negro);-webkit-tap-highlight-color:transparent}
-.hero-pin{position:sticky;top:0;height:var(--vh);min-height:520px;overflow:hidden;cursor:pointer;touch-action:pan-y}
+.hero-pin{--n:min(21vw,13.5svh);--ks:.4;position:sticky;top:0;height:var(--vh);min-height:520px;overflow:hidden;cursor:pointer;touch-action:pan-y}
 .s3 .hero-pin{cursor:default}
 
 .stage{position:absolute;inset:0;pointer-events:none}
@@ -51,10 +51,10 @@ button{font:inherit;color:inherit}
 .bubs-back .bub{opacity:.5}
 .s1 .bubs .bub{filter:none}
 
-.shade-back{position:absolute;inset:0;pointer-events:none;background:radial-gradient(75% 15% at 34% calc(var(--safe-t) + 11.5svh + min(21vw,13.5svh) + 5svh),rgba(13,7,5,.78),rgba(13,7,5,0)),linear-gradient(180deg,rgba(13,7,5,.6) 0%,rgba(13,7,5,0) 32%),linear-gradient(0deg,var(--negro) 0%,rgba(13,7,5,0) 35%)}
+.shade-back{position:absolute;inset:0;pointer-events:none;background:radial-gradient(75% 15% at 50% calc(var(--safe-t) + 11.5svh + min(21vw,13.5svh) + 5svh),rgba(13,7,5,.78),rgba(13,7,5,0)),linear-gradient(180deg,rgba(13,7,5,.6) 0%,rgba(13,7,5,0) 32%),linear-gradient(0deg,var(--negro) 0%,rgba(13,7,5,0) 35%)}
 
 /* Karin */
-.karin{position:absolute;left:50%;bottom:0;width:min(128vw,calc(var(--vh) * .7));aspect-ratio:939/1081;
+.karin{position:absolute;left:50%;bottom:0;width:min(128vw,calc(var(--vh) * .7),calc((var(--vh) * .905 - var(--n) * 1.6) * .869));aspect-ratio:939/1081;
   transform:translate3d(calc(-50% + var(--mx) * 9px),calc(3svh + var(--my) * 6px + var(--p) * -4%),0) scale(calc(1 + var(--p) * .04));transform-origin:50% 100%;will-change:transform;
   opacity:0;transition:opacity 1.6s .2s ease}
 .ready .karin{opacity:1}
@@ -66,7 +66,7 @@ button{font:inherit;color:inherit}
 /* Nombre */
 .namebox{position:absolute;left:50%;top:calc(var(--safe-t) + 11.5svh);transform:translateX(-50%);display:flex;flex-direction:column;align-items:flex-start;pointer-events:none;z-index:2}
 .namebox-sign{z-index:5}
-.name,.name-ghost{margin:0;font-family:Cinzel,serif;font-weight:700;font-size:min(21vw,13.5svh);line-height:1;letter-spacing:.06em;white-space:nowrap;padding-left:.06em}
+.name,.name-ghost{margin:0;font-family:Cinzel,serif;font-weight:700;font-size:var(--n);line-height:1;letter-spacing:.06em;white-space:nowrap;padding-left:.06em}
 .name{opacity:0;transform:translateY(50px) scale(.97);transition:opacity 1.2s ease .45s,transform 1.6s cubic-bezier(.2,.7,.1,1) .45s}
 .s1 .name{opacity:1;transform:none}
 .name-3d{position:relative;display:inline-block;transform:perspective(900px) rotateY(calc(var(--mx) * 11deg)) rotateX(calc(var(--my) * -8deg)) translateX(calc(var(--mx) * -8px));transform-style:preserve-3d;animation:flt 7s ease-in-out infinite alternate}
@@ -76,10 +76,15 @@ button{font:inherit;color:inherit}
 .ex:nth-child(1){color:#3a270c;text-shadow:calc(var(--mx) * -16px) 18px 28px rgba(0,0,0,.7)}
 .ex:nth-child(2){color:#4a3210}.ex:nth-child(3){color:#5e4117}.ex:nth-child(4){color:#74521f}.ex:nth-child(5){color:#8a6529}.ex:nth-child(6){color:#a17a35}
 .face{position:relative;display:block;background:linear-gradient(175deg,#fff3d6 0%,#f1cf8a 30%,#c8913f 55%,#f6dc9f 72%,#b07a2e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.name-ghost{visibility:hidden;height:.9em}
-.sign{display:inline-block;margin:.02em 0 0 .02em;font-family:'Great Vibes',cursive;font-size:min(17vw,10.5svh);line-height:1.15;color:#FF3553;-webkit-text-stroke:.022em #FF3553;padding:0 .25em .12em .1em;clip-path:inset(0 100% 0 0)}
-.s2 .sign{animation:write 2s cubic-bezier(.6,.05,.3,1) forwards}
-@keyframes write{to{clip-path:inset(-20% -10% -25% 0)}}
+.name-ghost{visibility:hidden}
+/* "DEL PERÚ" entre filetes: va siempre debajo de KARIN, nunca encima */
+.sign{position:absolute;top:calc(100% + var(--n) * .14);left:calc(var(--n) * .06);right:calc(var(--n) * .06);display:flex;align-items:center;gap:calc(var(--n) * .12);
+  transform:perspective(900px) rotateY(calc(var(--mx) * 11deg)) rotateX(calc(var(--my) * -8deg)) translateX(calc(var(--mx) * -8px));animation:flt 7s ease-in-out infinite alternate}
+.sign i{flex:1;height:2px;background:var(--ambar);transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.1,1) .25s}
+.sign i:first-child{transform-origin:100% 50%}.sign i:last-child{transform-origin:0 50%}
+.sign b{font-family:Cinzel,serif;font-weight:700;font-size:calc(var(--n) * var(--ks));line-height:1;letter-spacing:.1em;margin-right:-.1em;white-space:nowrap;color:var(--firma);text-shadow:0 2px 10px rgba(0,0,0,.8);opacity:0;transform:translateY(.35em);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.1,1)}
+.s2 .sign i{transform:none}
+.s2 .sign b{opacity:1;transform:none}
 
 /* Aparece al final */
 .late{opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .9s ease,transform .9s ease}
@@ -164,7 +169,8 @@ button{font:inherit;color:inherit}
 
 /* Tablet vertical */
 @media (min-width:600px) and (max-width:899px){
-  .karin{width:min(100vw,calc(var(--vh) * .74))}
+  .hero-pin{--n:min(17vw,12svh);--ks:.36}
+  .karin{left:auto;right:0;transform-origin:100% 100%;width:min(100vw,calc((var(--vh) * .905 - var(--n) * 1.6) * .869));transform:translate3d(calc(var(--mx) * 9px + 10px),calc(3svh + var(--my) * 6px + var(--p) * -4%),0) scale(calc(1 + var(--p) * .04))}
   .cards{grid-template-columns:1fr 1fr}
 }
 
@@ -177,9 +183,9 @@ button{font:inherit;color:inherit}
   .karin{left:53.05%;top:4.34%;bottom:auto;width:46.95%;transform:translate3d(calc(var(--mx) * 8px),calc(var(--my) * 5px + var(--p) * -2%),0)}
   .shade-back{background:linear-gradient(90deg,var(--negro) 0%,rgba(13,7,5,.6) 25%,rgba(13,7,5,0) 55%),linear-gradient(0deg,var(--negro) 0%,rgba(13,7,5,0) 32%)}
   .shade-front{height:30%;background:linear-gradient(0deg,var(--negro) 10%,rgba(13,7,5,0))}
-  .namebox{left:4.5vw;top:50%;transform:translateY(-58%)}
-  .name,.name-ghost{font-size:min(13vw,24vh)}
-  .sign{font-size:min(5.8vw,11vh)}
+  .namebox{left:4.5vw;top:50%;transform:translateY(-78%)}
+  .hero-pin{--n:min(13vw,24vh);--ks:.27}
+  
   .top{padding:22px 4.5vw}
   .nav{display:flex;align-items:center;gap:32px;font-size:14px;letter-spacing:.08em}
   .nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1}
@@ -195,11 +201,11 @@ button{font:inherit;color:inherit}
   .next{padding:120px 6vw 100px}
   .cards{grid-template-columns:repeat(4,1fr);gap:20px}
 }
-@media (min-width:900px) and (max-width:1199px){.name,.name-ghost{font-size:min(10.5vw,22vh)}.sign{font-size:min(5vw,10vh)}}
+@media (min-width:900px) and (max-width:1199px){.hero-pin{--n:min(10.5vw,22vh)}}
 /* celular horizontal: todo más compacto */
 @media (orientation:landscape) and (max-height:500px){
   .hero-pin{min-height:0}
-  .name,.name-ghost{font-size:min(13vw,26vh)}
+  .hero-pin{--n:min(13vw,26vh);--ks:.3}
   .namebox{top:44%}
   .bottom{bottom:12px;gap:8px}.tagline{display:none}
   .player{display:none}
@@ -208,28 +214,7 @@ button{font:inherit;color:inherit}
 
 /* Menos movimiento */
 @media (prefers-reduced-motion:reduce){
-  .name-3d,.lights img,.bub,.play,.hint svg{animation:none!important}
+  .name-3d,.sign,.lights img,.bub,.play,.hint svg{animation:none!important}
   .bub{opacity:.5}
   html{scroll-behavior:auto}
 }
-
-/* ---------- Opciones de "del Perú" (?firma=a|b|c|d) — en prueba ---------- */
-.hero-pin{--n:min(21vw,13.5svh)}
-@media (min-width:900px), (orientation:landscape) and (min-width:560px){.hero-pin{--n:min(13vw,24vh)}}
-@media (min-width:900px) and (max-width:1199px){.hero-pin{--n:min(10.5vw,22vh)}}
-@media (orientation:landscape) and (max-height:500px){.hero-pin{--n:min(13vw,26vh)}}
-@media (max-width:899px) and (orientation:portrait),(max-width:559px){.hero-pin{--kb:.55;--kd:.19}}
-/* A: firma a la derecha, colgando bajo la N */
-.f-a .namebox-sign{align-items:flex-end}
-.f-a .sign{font-size:calc(var(--n) * .5);margin:-.22em -.15em 0 0}
-/* B: centrada, con filetes dorados */
-.f-b .namebox-sign{align-items:center}
-.f-b .sign{font-size:calc(var(--n) * var(--kb,.42));margin:.08em 0 0;display:inline-flex;align-items:center;gap:.35em;padding:0 .1em .12em}
-.f-b .sign::before,.f-b .sign::after{content:"";width:1.4em;height:1.5px;background:linear-gradient(90deg,rgba(233,199,150,0),#e9c796)}
-.f-b .sign::after{background:linear-gradient(270deg,rgba(233,199,150,0),#e9c796)}
-/* C: firma grande cruzando KARIN, inclinada */
-.f-c .namebox-sign{align-items:center}
-.f-c .sign{font-size:calc(var(--n) * .52);margin:-.3em 0 0 .8em;transform:rotate(-6deg)}
-/* D: DEL PERÚ en versalitas espaciadas, al ancho de KARIN */
-.f-d .namebox-sign{align-items:center}
-.f-d .sign{font-family:Cinzel,serif;font-weight:700;font-size:calc(var(--n) * var(--kd,.2));letter-spacing:.9em;white-space:nowrap;text-align:center;-webkit-text-stroke:0;color:#FF3553;margin:.4em 0 0;padding:0 0 0 .9em;line-height:1.2}
