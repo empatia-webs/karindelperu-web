@@ -74,6 +74,10 @@ html{scroll-padding-top:12px}
 .form input:focus,.form textarea:focus,.form select:focus{outline:2px solid var(--k-rojo);outline-offset:1px;border-color:transparent}
 .form .err{border-color:var(--k-rojo);background:#fff4f5}
 .form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form .evento{border:0;margin:0 0 4px;padding:0;min-width:0}
+.form .evento[hidden]{display:none}
+.form .evento legend{padding:0;margin-bottom:10px;font-family:Cinzel,serif;font-weight:700;font-size:17px;color:var(--k-oro-d)}
+.form input[type=date]{-webkit-appearance:none;appearance:none;min-width:0}
 .form .check{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:500;margin:4px 0 8px;cursor:pointer}
 .form .check input{width:22px;height:22px;min-height:0;margin:2px 0 0;accent-color:var(--k-rojo);flex-shrink:0}
 .priv{font-size:13px;color:var(--k-gris);margin:0 0 18px}

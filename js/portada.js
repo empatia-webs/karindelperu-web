@@ -1,5 +1,5 @@
 /* Karin del Perú · portada táctil e idioma de toda la página
-   Secuencia: 0 Karin en B/N → 1 color + luces + KARIN → 2 "del Perú" → 3 menú y CTA → 4 mini reproductor.
+   Secuencia: 0 Karin en B/N → 1 color + luces + KARIN → 2 "del Perú" → 3 menú y CTA.
    Se avanza tocando, con clic o bajando. Tras el primer toque, el resto sigue solo.
    Movimiento: mouse (desktop), dedo y giro del teléfono (celular), y un vaivén suave si nadie toca nada. */
 (function () {
@@ -13,11 +13,10 @@
   /* ---------- Idioma ES / EN ---------- */
   var T = {
     es: { nav_bio: 'Biografía', nav_fotos: 'Fotos', nav_show: 'Próximo show', nav_ded: 'Dedicatorias',
-      cta_short: 'Contrátala', cta_long: 'Contrátala para tu evento', cta_ded_short: 'Dedicatoria', listen: 'Escúchala',
-      song: 'Muy pronto, su música aquí', soon_song: 'Muy pronto, su música aquí',
+      cta_short: 'Contrátala', cta_long: 'Contrátala para tu evento', cta_fotos: 'Ver fotos',
       tagline: 'Música peruana · Baladas · Salsa',
       hint_touch: 'Toca para encender las luces', hint_mouse: 'Haz clic para encender las luces',
-      play: 'Reproducir', pause: 'Pausar', open: 'Abrir menú', close: 'Cerrar menú',
+      open: 'Abrir menú', close: 'Cerrar menú',
       show_k: 'Próxima presentación', show_dia: 'Sábado',
       show_txt: 'Canciones navideñas y música peruana en vivo, durante el Winter Buffet ($40 por persona).',
       show_mapa: 'Cómo llegar',
@@ -31,6 +30,9 @@
       ded_k: 'Dedicatorias', ded_t1: 'Déjale un mensaje', ded_t2: 'a Karin',
       ded_p: '¿Te gustó el show? ¿Quieres dedicarle unas palabras o contratarla para tu evento? Escríbele aquí: Karin lee cada mensaje.',
       f_nombre: 'Tu nombre', f_motivo: '¿Qué quieres hacer?', m_ded: 'Dejarle una dedicatoria', m_contratar: 'Contratarla para un evento', m_otro: 'Otro',
+      ev_leg: 'Cuéntanos de tu evento', f_fecha: 'Fecha', f_tipo: 'Tipo de evento',
+      t_rest: 'Restaurante o bar', t_feria: 'Feria o festival', t_boda: 'Boda', t_cumple: 'Cumpleaños', t_corp: 'Evento corporativo',
+      e_contratar: 'Déjanos tu correo o WhatsApp para poder responderte.',
       f_mensaje: 'Tu mensaje', f_email: 'Correo', opcional: '(opcional)', f_ciudad: 'Ciudad',
       f_acepta: 'Quiero que Karin me avise de sus próximas presentaciones.',
       f_priv: 'Tus datos solo los verá Karin y su equipo. No se comparten con nadie.',
@@ -38,14 +40,12 @@
       ok: '¡Gracias! Tu mensaje le llegó a Karin.',
       e_campos: 'Escribe tu nombre y tu mensaje, por favor.',
       e_contacto: 'Para avisarte de sus shows, déjanos tu correo o WhatsApp.',
-      e_red: 'No se pudo enviar. Revisa tu conexión e inténtalo otra vez.',
-      e_pronto: 'Muy pronto podrás enviar tu mensaje desde aquí.' },
+      e_red: 'No se pudo enviar. Revisa tu conexión e inténtalo otra vez.' },
     en: { nav_bio: 'About', nav_fotos: 'Photos', nav_show: 'Next show', nav_ded: 'Messages',
-      cta_short: 'Book her', cta_long: 'Book her for your event', cta_ded_short: 'Message', listen: 'Listen',
-      song: 'Her music, coming soon', soon_song: 'Her music, coming soon',
+      cta_short: 'Book her', cta_long: 'Book her for your event', cta_fotos: 'See photos',
       tagline: 'Peruvian music · Ballads · Salsa',
       hint_touch: 'Tap to turn on the lights', hint_mouse: 'Click to turn on the lights',
-      play: 'Play', pause: 'Pause', open: 'Open menu', close: 'Close menu',
+      open: 'Open menu', close: 'Close menu',
       show_k: 'Next performance', show_dia: 'Saturday',
       show_txt: 'Christmas favorites and Peruvian songs, live during the Winter Buffet ($40 per person).',
       show_mapa: 'Get directions',
@@ -59,6 +59,9 @@
       ded_k: 'Messages', ded_t1: 'Leave a message', ded_t2: 'for Karin',
       ded_p: 'Did you enjoy the show? Want to dedicate a few words or book her for your event? Write to her here: Karin reads every message.',
       f_nombre: 'Your name', f_motivo: 'What would you like to do?', m_ded: 'Leave a dedication', m_contratar: 'Book her for an event', m_otro: 'Other',
+      ev_leg: 'Tell us about your event', f_fecha: 'Date', f_tipo: 'Type of event',
+      t_rest: 'Restaurant or bar', t_feria: 'Fair or festival', t_boda: 'Wedding', t_cumple: 'Birthday', t_corp: 'Corporate event',
+      e_contratar: 'Leave your email or WhatsApp so we can reply.',
       f_mensaje: 'Your message', f_email: 'Email', opcional: '(optional)', f_ciudad: 'City',
       f_acepta: 'I want Karin to let me know about her upcoming shows.',
       f_priv: 'Only Karin and her team will see your details. They are never shared.',
@@ -66,27 +69,22 @@
       ok: 'Thank you! Karin got your message.',
       e_campos: 'Please write your name and your message.',
       e_contacto: 'To hear about her shows, leave your email or WhatsApp.',
-      e_red: 'Could not send. Check your connection and try again.',
-      e_pronto: 'Soon you will be able to send your message from here.' }
+      e_red: 'Could not send. Check your connection and try again.' }
   };
   var lang = 'es';
   try { if (localStorage.getItem('kdp-lang') === 'en') lang = 'en'; } catch (e) {}
-  var playing = false;
   function t(k) { return (T[lang] && T[lang][k]) || T.es[k] || ''; }
   window.KDP = { t: t, lang: function () { return lang; } };
   function applyLang() {
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var k = el.getAttribute('data-i18n');
-      if (k === 'song' && playing) k = 'soon_song';
       var v = t(k);
       if (v) el.textContent = v;
     });
     document.querySelectorAll('.lang [data-l]').forEach(function (el) {
       el.classList.toggle('on', el.getAttribute('data-l') === lang);
     });
-    var pb = document.querySelector('.play');
-    if (pb) pb.setAttribute('aria-label', playing ? t('pause') : t('play'));
     var bg = document.querySelector('.burger');
     if (bg) bg.setAttribute('aria-label', bg.getAttribute('aria-expanded') === 'true' ? t('close') : t('open'));
   }
@@ -220,15 +218,6 @@
     requestAnimationFrame(loop);
   }
   if (!reduce) requestAnimationFrame(loop);
-
-  /* ---------- Mini reproductor (audio pendiente) ---------- */
-  var player = document.querySelector('.player');
-  document.querySelector('.play').addEventListener('click', function (e) {
-    e.stopPropagation();
-    playing = !playing;
-    player.classList.toggle('playing', playing);
-    applyLang();
-  });
 
   /* ---------- Menú del celular ---------- */
   var burger = document.querySelector('.burger'), menu = document.getElementById('menu-movil');

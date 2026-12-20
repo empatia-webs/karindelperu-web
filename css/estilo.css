@@ -89,9 +89,6 @@ button{font:inherit;color:inherit}
 /* Aparece al final */
 .late{opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .9s ease,transform .9s ease}
 .s3 .late{opacity:1;transform:none;pointer-events:auto}
-.late4{opacity:0;transform:translateY(18px) scale(.96);pointer-events:none;transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.1,1)}
-.s3 .late .late4{opacity:0;pointer-events:none}
-.s4 .late .late4{opacity:1;transform:none;pointer-events:auto}
 
 /* Menú superior */
 .top{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(var(--safe-t) + 12px) 18px 12px}
@@ -119,18 +116,6 @@ button{font:inherit;color:inherit}
 .tagline{margin:0;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ambar)}
 .ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:420px}
 .ctas .btn{padding:0 14px}
-.player{display:flex;align-items:center;gap:14px;padding:8px 20px 8px 8px;border-radius:999px;background:rgba(13,7,5,.62);border:1px solid rgba(233,199,150,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);text-align:left;max-width:100%}
-.play{flex:none;width:50px;height:50px;border-radius:50%;border:0;background:var(--rojo);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;animation:ring 1.8s ease-out infinite}
-@keyframes ring{from{box-shadow:0 0 0 0 rgba(226,58,79,.6)}to{box-shadow:0 0 0 20px rgba(226,58,79,0)}}
-.i-pause,.playing .i-play{display:none}.playing .i-pause{display:block}
-.p-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
-.p-k{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ambar)}
-.p-t{font-size:14px;font-weight:700;color:var(--crema2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.eq{display:flex;align-items:flex-end;gap:3px;height:22px;flex:none}
-.eq span{display:block;width:3px;height:6px;background:var(--ambar);border-radius:2px}
-.playing .eq span{animation:eq .9s ease-in-out infinite alternate}
-.eq span:nth-child(2){animation-delay:-.3s}.eq span:nth-child(3){animation-delay:-.6s}.eq span:nth-child(4){animation-delay:-.15s}.eq span:nth-child(5){animation-delay:-.45s}
-@keyframes eq{to{height:22px}}
 
 /* Pista */
 .hint{position:absolute;left:0;right:0;bottom:calc(var(--safe-b) + 34px);z-index:7;margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,230,211,.85);opacity:0;transition:opacity .8s ease;pointer-events:none}
@@ -162,7 +147,6 @@ button{font:inherit;color:inherit}
 /* Celulares bajitos */
 @media (max-height:680px){
   .namebox{top:calc(var(--safe-t) + 9svh)}
-  .player{padding:6px 16px 6px 6px}.play{width:44px;height:44px}
   .bottom{gap:10px}
 }
 @media (max-width:359px){.ctas .btn{font-size:14px;padding:0 10px}}
@@ -208,13 +192,12 @@ button{font:inherit;color:inherit}
   .hero-pin{--n:min(13vw,26vh);--ks:.3}
   .namebox{top:44%}
   .bottom{bottom:12px;gap:8px}.tagline{display:none}
-  .player{display:none}
   .top{padding:8px 4.5vw}
 }
 
 /* Menos movimiento */
 @media (prefers-reduced-motion:reduce){
-  .name-3d,.sign,.lights img,.bub,.play,.hint svg{animation:none!important}
+  .name-3d,.sign,.lights img,.bub,.hint svg{animation:none!important}
   .bub{opacity:.5}
   html{scroll-behavior:auto}
 }

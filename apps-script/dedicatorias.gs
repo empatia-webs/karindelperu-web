@@ -21,10 +21,15 @@ function doPost(e) {
     if (!nombre || !mensaje) return respuesta({ ok: false });
     lock.waitLock(10000);
     var hoja = SpreadsheetApp.openById(HOJA_ID).getSheets()[0];
+    // Crea los títulos de las dos columnas nuevas la primera vez
+    if (!hoja.getRange('K1').getValue()) {
+      hoja.getRange('K1:L1').setValues([['Fecha del evento', 'Tipo de evento']]);
+    }
     hoja.appendRow([
       new Date(), nombre, limpio(d.motivo, 30), mensaje, limpio(d.ciudad, 80),
       limpio(d.email, 120), limpio(d.whatsapp, 30), limpio(d.acepta, 3),
-      limpio(d.idioma, 2), limpio(d.origen, 60)
+      limpio(d.idioma, 2), limpio(d.origen, 60),
+      limpio(d.fechaEvento, 20), limpio(d.tipoEvento, 60)
     ]);
     return respuesta({ ok: true });
   } catch (err) {

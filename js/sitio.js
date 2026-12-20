@@ -6,7 +6,7 @@
 
   /* Dirección del Apps Script que guarda los mensajes en Google Sheets.
      Se pega aquí la URL que termina en /exec al publicar el script. */
-  var ENDPOINT = '';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxuDmrE-LkKbmdKh6xdaaZrOpzyIyx0Aaoh9Z4XGc86dol6ut_0afY3PuSdOSB5McfI/exec';
 
   /* El bloque del show se oculta solo al día siguiente (13 dic, hora de Florida). */
   var FIN_SHOW = Date.parse('2026-12-13T05:00:00Z');
@@ -33,6 +33,23 @@
   var boton = form.querySelector('button[type="submit"]');
   function msg(k, tipo) { estado.textContent = t(k); estado.className = 'estado ' + (tipo || ''); }
 
+  /* Datos del evento: solo si quiere contratarla */
+  var evento = document.getElementById('f-evento'), motivo = document.getElementById('f-motivo');
+  function verEvento() {
+    var si = motivo.value === 'Contratar';
+    evento.hidden = !si; evento.disabled = !si;
+  }
+  motivo.addEventListener('change', verEvento);
+  form.addEventListener('reset', function () { setTimeout(verEvento, 0); });
+  var hoy = new Date();
+  document.getElementById('f-fecha').min = hoy.getFullYear() + '-' + ('0' + (hoy.getMonth() + 1)).slice(-2) + '-' + ('0' + hoy.getDate()).slice(-2);
+  verEvento();
+
+  /* "Contrátala" abre el formulario con esa opción ya marcada */
+  document.querySelectorAll('[data-motivo]').forEach(function (a) {
+    a.addEventListener('click', function () { motivo.value = a.getAttribute('data-motivo'); verEvento(); });
+  });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var f = form.elements;
@@ -44,17 +61,20 @@
     if (!mensaje) { f.mensaje.classList.add('err'); f.mensaje.setAttribute('aria-invalid', 'true'); falta = true; }
     if (falta) { msg('e_campos', 'mal'); (nombre ? f.mensaje : f.nombre).focus(); return; }
     if (f.acepta.checked && !email && !wsp) { msg('e_contacto', 'mal'); f.email.focus(); return; }
+    if (f.motivo.value === 'Contratar' && !email && !wsp) { msg('e_contratar', 'mal'); f.email.focus(); return; }
     if (f.web.value) { msg('ok', 'ok'); form.reset(); return; } /* trampa para robots */
-    if (!ENDPOINT) { msg('e_pronto', 'mal'); return; }
 
+    var contrata = f.motivo.value === 'Contratar';
     var datos = {
       nombre: nombre, motivo: f.motivo.value, mensaje: mensaje,
       ciudad: f.ciudad.value.trim(), email: email, whatsapp: wsp,
-      acepta: f.acepta.checked ? 'Sí' : 'No', idioma: lang(), origen: location.hostname
+      acepta: f.acepta.checked ? 'Sí' : 'No', idioma: lang(), origen: location.hostname,
+      fechaEvento: contrata ? f.fechaEvento.value : '', tipoEvento: contrata ? f.tipoEvento.value : ''
     };
     boton.disabled = true; boton.textContent = t('f_enviando');
-    fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: JSON.stringify(datos) })
-      .then(function () { msg('ok', 'ok'); form.reset(); })
+    fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(datos) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) { if (!r.ok) throw new Error('no guardado'); msg('ok', 'ok'); form.reset(); })
       .catch(function () { msg('e_red', 'mal'); })
       .then(function () { boton.disabled = false; boton.textContent = t('f_enviar'); });
   });
