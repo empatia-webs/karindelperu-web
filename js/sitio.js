@@ -15,6 +15,18 @@
   function t(k) { return (window.KDP && window.KDP.t(k)) || k; }
   function lang() { return (window.KDP && window.KDP.lang()) || 'es'; }
 
+  /* WhatsApp de contrataciones: solo números, con código de país (EE. UU.: 1 + 10 dígitos).
+     Mientras esté vacío, los botones dorados llevan al formulario con "Contratar" marcado. */
+  var WHATSAPP = '';
+  if (WHATSAPP) {
+    document.documentElement.classList.add('con-wsp');
+    document.querySelectorAll('[data-wsp]').forEach(function (a) {
+      function enlace() { a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(t('wsp_msg')); }
+      a.removeAttribute('data-motivo'); a.target = '_blank'; a.rel = 'noopener';
+      enlace(); a.addEventListener('click', enlace);
+    });
+  }
+
   /* Aparición suave al bajar */
   var items = document.querySelectorAll('.kp .reveal');
   if ('IntersectionObserver' in window) {

@@ -13,7 +13,8 @@
   /* ---------- Idioma ES / EN ---------- */
   var T = {
     es: { nav_bio: 'Biografía', nav_fotos: 'Fotos', nav_show: 'Próximo show', nav_ded: 'Dedicatorias',
-      cta_short: 'Contrátala', cta_long: 'Contrátala para tu evento', cta_fotos: 'Ver fotos',
+      cta_short: 'Contrátala', cta_ya: 'Quiero contratarla ya', wsp_p: '¿Es para un evento? Escríbele directo por WhatsApp.',
+      wsp_msg: 'Hola, Karin. Vi tu web y quiero contratarte para un evento. Fecha: … Ciudad: … Tipo de evento: …', cta_fotos: 'Ver fotos',
       tagline: 'Música peruana · Baladas · Salsa',
       hint_touch: 'Toca para encender las luces', hint_mouse: 'Haz clic para encender las luces',
       open: 'Abrir menú', close: 'Cerrar menú',
@@ -42,7 +43,8 @@
       e_contacto: 'Para avisarte de sus shows, déjanos tu correo o WhatsApp.',
       e_red: 'No se pudo enviar. Revisa tu conexión e inténtalo otra vez.' },
     en: { nav_bio: 'About', nav_fotos: 'Photos', nav_show: 'Next show', nav_ded: 'Messages',
-      cta_short: 'Book her', cta_long: 'Book her for your event', cta_fotos: 'See photos',
+      cta_short: 'Book her', cta_ya: 'Book her now', wsp_p: 'Is it for an event? Message her directly on WhatsApp.',
+      wsp_msg: 'Hi Karin! I saw your website and I would like to book you for an event. Date: … City: … Type of event: …', cta_fotos: 'See photos',
       tagline: 'Peruvian music · Ballads · Salsa',
       hint_touch: 'Tap to turn on the lights', hint_mouse: 'Click to turn on the lights',
       open: 'Open menu', close: 'Close menu',

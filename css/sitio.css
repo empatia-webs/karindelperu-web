@@ -64,6 +64,9 @@ html{scroll-padding-top:12px}
 .kp .ded{background:var(--k-papel);color:var(--k-tinta);padding:64px 0 72px}
 .ded-grid{display:grid;gap:28px}
 .ded-intro p{color:#2e2622;margin:0}
+.directo{display:none;margin-top:22px;padding-top:20px;border-top:1px solid #c9b48f}
+.con-wsp .directo{display:block}
+.kp .directo p{margin:0 0 14px;font-weight:700}
 .form{background:#fff;border:1px solid var(--k-papel2);padding:24px 20px;box-shadow:0 12px 40px rgba(27,21,18,.08)}
 .form .f{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
 .form .f2{display:grid;gap:0}
