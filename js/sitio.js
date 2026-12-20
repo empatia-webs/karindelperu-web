@@ -17,7 +17,7 @@
 
   /* WhatsApp de contrataciones: solo números, con código de país (EE. UU.: 1 + 10 dígitos).
      Mientras esté vacío, los botones dorados llevan al formulario con "Contratar" marcado. */
-  var WHATSAPP = '';
+  var WHATSAPP = '14078601375';
   if (WHATSAPP) {
     document.documentElement.classList.add('con-wsp');
     document.querySelectorAll('[data-wsp]').forEach(function (a) {
