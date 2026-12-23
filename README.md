@@ -1,7 +1,7 @@
 # karindelperu-web
 
 Web de artista de **Karin del Perú** — proyecto de EmpatIA.
-Versión de avance (no indexada). Sitio final: karindelperu.com
+En vivo en https://karindelperu.com (publicada el 23 dic 2026, aprobada por Karin).
 
 ## Estructura
 - `index.html` — una sola página, celular primero: portada táctil animada (escenario, luces y KARIN en 3D) y debajo, en estilo editorial B/N: próximo show, biografía, fotos y dedicatorias. ES/EN.
